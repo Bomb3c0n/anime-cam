@@ -1,0 +1,19 @@
+{
+  "name": "anime-cam",
+  "version": "1.0.0",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/run.js",
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

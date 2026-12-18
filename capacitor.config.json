@@ -1,0 +1,6 @@
+{
+  "appId": "com.animecam.app",
+  "appName": "Anime Cam",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

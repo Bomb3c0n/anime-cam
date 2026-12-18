@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Ảnh thật → Anime</title>
+<style>
+  :root { --bg:#0f0b1a; --card:#1b1530; --ink:#f4f0ff; --mute:#a99fc8; --accent:#8b5cf6; --accent2:#ec4899; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,sans-serif;
+         padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 14px); }
+  h1 { font-size:20px; margin:16px 0 4px; }
+  p.sub { margin:0 0 14px; color:var(--mute); font-size:14px; }
+  .card { background:var(--card); border-radius:16px; padding:14px; margin-bottom:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  button, label.btn { border:0; border-radius:12px; padding:12px 14px; font:600 15px system-ui; color:var(--ink);
+         background:#2a2147; cursor:pointer; flex:1; text-align:center; min-width:0; }
+  button.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+  button.sel { outline:2px solid var(--accent2); background:#3a2a66; }
+  button:disabled { opacity:.45; }
+  input[type=file] { display:none; }
+  input[type=range] { width:100%; accent-color:var(--accent2); }
+  input[type=text] { width:100%; padding:10px; border-radius:10px; border:1px solid #3b2f63; background:#120d22; color:var(--ink); }
+  .stage { position:relative; background:#000; border-radius:12px; overflow:hidden; min-height:120px; display:flex; align-items:center; justify-content:center; }
+  .stage canvas, .stage img { max-width:100%; max-height:62vh; display:block; }
+  .hint { color:var(--mute); font-size:13px; margin:6px 0 0; }
+  #status { min-height:20px; font-size:14px; color:var(--mute); margin-top:8px; }
+  #status.err { color:#fb7185; }
+  small { color:var(--mute); }
+  details summary { cursor:pointer; color:var(--mute); }
+</style>
+</head>
+<body>
+<h1>Ảnh thật → Anime · Manga · Manhwa · Manhua</h1>
+<p class="sub">Chọn ảnh, chọn phong cách, bấm Chuyển đổi.</p>
+
+<div class="card">
+  <div class="row">
+    <label class="btn primary" for="pick">📷 Chọn / chụp ảnh</label>
+    <input id="pick" type="file" accept="image/*">
+  </div>
+  <div class="stage" style="margin-top:10px"><canvas id="preview" width="0" height="0"></canvas>
+    <span id="empty" class="hint">Chưa có ảnh</span></div>
+</div>
+
+<div class="card">
+  <div class="row" id="styles">
+    <button data-style="anime" class="sel">Anime</button>
+    <button data-style="manga">Manga</button>
+    <button data-style="manhwa">Manhwa</button>
+    <button data-style="manhua">Manhua</button>
+  </div>
+  <div class="row" style="margin-top:8px" id="modes">
+    <button data-mode="local" class="sel">⚡ Nhanh (trên máy)</button>
+    <button data-mode="cloud">✨ AI nâng cao</button>
+  </div>
+  <p class="hint" id="modeHint">Chạy ngay trên điện thoại, không cần mạng, không giới hạn.</p>
+  <div id="cloudBox" hidden>
+    <label class="hint">Mức biến đổi: <span id="strVal">0.60</span></label>
+    <input id="strength" type="range" min="0.3" max="0.85" step="0.05" value="0.6">
+    <details style="margin-top:8px"><summary>Cài đặt AI (địa chỉ Worker)</summary>
+      <input id="workerUrl" type="text" placeholder="https://ten-cua-ban.workers.dev" style="margin-top:8px">
+    </details>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="go" class="primary" disabled>Chuyển đổi</button>
+  </div>
+  <div id="status"></div>
+</div>
+
+<div class="card" id="resultCard" hidden>
+  <div class="stage"><canvas id="result"></canvas></div>
+  <div class="row" style="margin-top:10px">
+    <button id="save">💾 Lưu / Chia sẻ</button>
+  </div>
+</div>
+
+<script src="filters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
